@@ -1,0 +1,29 @@
+{
+  "version": "0.19.0",
+  "limites": {"nodos": 150, "tramos": 200, "minutos": 480, "minutos_ensayo": 1440, "zonas_ensayo": 12},
+  "bomba_defecto": "demo_150",
+  "zona_defecto": {"caudal_m3h": 1, "presion_bar": 2, "presion_max_bar": 6},
+  "asistente": {"lamina_mm_h": 4, "caudal_min_m3h": 0.2, "caudal_max_m3h": 2.5, "caudal_total_max_m3h": 6, "velocidad_max_m_s": 1.0, "zonas_max": 6, "dia_calor_mm": 5},
+  "aspecto_cultivo": {
+    "tomate": "hortaliza", "calabacin": "hortaliza", "fresa": "hortaliza", "hortaliza": "hortaliza",
+    "arandano": "frutal", "frutal": "frutal", "cereal": "cereal", "vinedo": "vinedo", "barbecho": "barbecho"
+  },
+  "escenario": {
+    "minutos": 30, "capacidad_m3": 10, "agua_m3": 8, "reserva_m3": 1,
+    "altura_deposito_m": 2, "presupuesto_m3": 10, "aspiracion_mm": 50, "aspiracion_k": 2
+  },
+  "gemelo": {"relleno_desde_h": 0, "relleno_hasta_h": 6, "lluvia_aplaza_mm": 5, "horizonte_aplaza_h": 48},
+  "alertas": {"horizonte_estres_h": 48, "estres_critico_h": 24, "calor_c": 35, "helada_c": 0, "presion_critica_pct": 10},
+  "sensores": {"fuga_pct": 15, "fuga_critica_pct": 30, "atasco_pct": 15, "atasco_critico_pct": 30, "residual_pct": 15, "residual_horas": 3,
+               "sonda_sin_datos_h": 6, "sonda_bloqueada_h": 24, "respuesta_minima": 0.25, "ventana_h": 72, "ventana_caudal_h": 168,
+               "calibrar_min_h": 72, "mejora_min_pct": 10},
+  "salud": {"ventana_h": 72, "ventana_prediccion_h": 168, "desviacion_pct": 10, "deriva_pct": 3, "sin_datos_h": 6, "min_lecturas_dia": 12},
+  "operacion": {"periodo_min": 15, "horizonte_h": 24, "antelacion_h": 2, "max_minutos_orden": 240, "min_minutos_orden": 1, "conectado_h": 24,
+                "sin_confirmar_h": 2, "tolerancia_min": 90, "cambio_pct": 20, "eventos_lista": 200},
+  "ensayo": {
+    "minutos": 1440, "hora_inicio": 6, "estado_inicial": "balance", "et0_mm_dia": 5,
+    "minutos_turno": 5,
+    "ruido_pp": 0.05, "semilla": 14, "zonas": [],
+    "corte_inicio_min": 0, "corte_duracion_min": 0
+  }
+}

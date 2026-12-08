@@ -1,0 +1,248 @@
+/* Paso 5 · Gemelo digital. Colores de serie validados (paleta categórica de referencia, claro y oscuro). */
+#gemelo-details{
+  --g-measure:#338ced;--g-model:#e76624;--g-irrigation:#00a888;--g-rain:#9887ef;--g-etc:#d28e05;
+  --g-stress:rgba(236,70,71,.13);--g-forecast:rgba(157,177,167,.14);
+}
+[data-theme="claro"] #gemelo-details{
+  --g-measure:#257de0;--g-model:#f47230;--g-irrigation:#00b894;--g-rain:#6a4ce2;--g-etc:#f2a600;
+  --g-stress:rgba(236,70,71,.10);--g-forecast:rgba(83,102,93,.10);
+}
+/* Como «Calcular»: con el gemelo abierto se ocultan las herramientas de dibujo. */
+body:not([data-view="gemelo"])[data-workspace="model"] #gemelo-details{display:none}
+body[data-view="gemelo"] .studio-toolbar,body[data-view="gemelo"] #crop-options,body[data-view="gemelo"] .studio-context,
+body[data-view="gemelo"] #studio-help,body[data-view="gemelo"] #scene-options,body[data-view="gemelo"] #profile-details,
+body[data-view="gemelo"] #hydraulic-details,
+body[data-view="gemelo"] .farm-model-note,body[data-view="gemelo"] .next-step{display:none!important}
+html body[data-view="gemelo"] .farm-scene .farm3d-canvas{height:36vh;min-height:260px}
+body[data-view="gemelo"] #gemelo-details>summary{display:none}
+body[data-view="gemelo"] #gemelo-details{border:0}
+
+.gemelo{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.gemelo h3{margin:0;font-size:15px}
+.gemelo-intro{margin:0}
+.gemelo-source{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);justify-self:start;flex-wrap:wrap}
+html body .gemelo-source button{border:0;background:transparent;border-radius:999px;padding:7px 14px;min-height:0}
+html body .gemelo-source button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.gemelo-form{display:grid;gap:10px}
+#gemelo-status.error{color:#ec4647}
+.gemelo-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gemelo-tiles .metric small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;margin-top:2px}
+.gemelo-chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-top:4px}
+.gemelo-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--fg)}
+.gemelo-legend span{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:14px;height:10px;border-radius:2px}
+.key.s-measure{height:2px;background:var(--g-measure)}
+.key.s-model{height:2px;background:var(--g-model)}
+.key.s-etc{height:2px;background:var(--g-etc)}
+.key.stress{background:var(--g-stress);outline:1px solid color-mix(in srgb,#ec4647 40%,transparent)}
+.key.forecast{background:var(--g-forecast);outline:1px dashed var(--line-strong)}
+.key.b-irrigation{background:var(--g-irrigation)}
+.key.b-rain{background:var(--g-rain)}
+.gemelo-chart{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px 2px;cursor:crosshair}
+.gemelo-chart svg{display:block;width:100%}
+.gemelo-chart .axis text{fill:var(--muted);font-size:11px}
+.gemelo-chart .axis .unit{font-size:10.5px}
+.gemelo-chart .grid{stroke:var(--line);stroke-width:1}
+.gemelo-chart .series{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gemelo-chart .s-measure{stroke:var(--g-measure)}
+.gemelo-chart .s-model{stroke:var(--g-model)}
+.gemelo-chart .s-etc{stroke:var(--g-etc)}
+.gemelo-chart .bar.b-irrigation{fill:var(--g-irrigation)}
+.gemelo-chart .bar.b-rain{fill:var(--g-rain)}
+.gemelo-chart .stress{fill:var(--g-stress)}
+.gemelo-chart .forecast{fill:var(--g-forecast)}
+.gemelo-chart .thresholds line{stroke:var(--subtle);stroke-dasharray:3 4;stroke-width:1}
+.gemelo-chart .thresholds .th-fc{stroke-dasharray:6 3}
+.gemelo-chart .thresholds text{fill:var(--muted);font-size:10.5px}
+.gemelo-chart .divider line{stroke:var(--fg);stroke-dasharray:2 3;opacity:.55}
+.gemelo-chart .divider text{fill:var(--muted);font-size:10.5px}
+.gemelo-chart .syncs line{stroke:var(--g-measure);stroke-width:1.2;opacity:.8}
+.gemelo-chart .cursor{stroke:var(--fg);stroke-width:1;opacity:.7}
+.gemelo-tip{position:absolute;z-index:2;display:grid;gap:1px;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--raised);border:1px solid var(--line-strong);
+ box-shadow:0 8px 24px rgba(0,0,0,.25);color:var(--fg);font-size:12.5px;pointer-events:none}
+.gemelo-tip strong{font-size:12.5px}
+.gemelo-replay{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px}
+.gemelo-slider{flex:1 1 260px}
+.gemelo-slider input{width:100%}
+html body .gemelo-replay select{width:auto}
+#gemelo-zones tr[data-zona]{cursor:pointer}
+#gemelo-zones tr.selected th{color:var(--accent-strong)}
+[data-theme="oscuro"] #gemelo-zones tr.selected th{color:var(--accent)}
+.gemelo-table{max-height:340px;overflow:auto}
+.gemelo-source-note{border-top:1px solid var(--line);padding-top:10px}
+.gemelo-source-note ul{margin:4px 0 8px;padding-left:18px}
+.gemelo-source-note p{margin:4px 0}
+@media (max-width:560px){.gemelo-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gemelo-chart .clip-mark{fill:var(--fg);opacity:.6}
+.gemelo-warn{color:#d28e05;font-weight:600}
+[data-theme="claro"] .gemelo-warn{color:#9a6700}
+
+/* Pestañas del paso 5 y ubicación compartida. */
+.gemelo-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);justify-self:start;flex-wrap:wrap}
+html body .gemelo-tabs button{border:0;background:transparent;border-radius:999px;padding:8px 16px;min-height:36px;font-weight:600;color:var(--muted)}
+html body .gemelo-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.gemelo-location{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.gemelo-location label{flex:1 1 320px}
+.gemelo-location p{flex-basis:100%;margin:0}
+.gemelo-readout{margin:0;color:var(--fg);font-size:13.5px}
+.metrics-legend{margin:0 0 6px}
+.gemelo-chart .bar.b-assumed{fill-opacity:.4;stroke:var(--g-irrigation);stroke-width:1;stroke-dasharray:2 2}
+.key.b-assumed{opacity:.55;background:repeating-linear-gradient(135deg,var(--g-irrigation) 0 2px,transparent 2px 4px)!important}
+.gemelo-chart .past-label{fill:var(--muted);font:11px system-ui,sans-serif}
+.gemelo-chart .th-umbral{stroke:#d97706;stroke-dasharray:6 4}
+/* En pantallas estrechas las tres pestañas no caben en una píldora: se apilan en una lista con esquinas suaves. */
+@media (max-width:560px){
+ .gemelo-tabs{display:grid;grid-template-columns:1fr;width:100%;border-radius:14px}
+ html body .gemelo-tabs button{border-radius:10px;text-align:left}
+}
+
+/* Hoy en tu finca: estado actual, zonas y alertas. Los estados llevan siempre icono y texto, no solo color. */
+.gemelo-hoy>details{border:1px solid var(--line);border-radius:var(--radius,12px);background:var(--surface-2,var(--surface));padding:0}
+.gemelo-hoy>details>summary{display:flex;align-items:baseline;gap:6px;padding:10px 14px;cursor:pointer;list-style-position:inside}
+.gemelo-hoy-title{font-weight:700;font-size:15px}
+#gemelo-hoy-body{display:grid;gap:12px;padding:0 14px 14px}
+.hoy-ahora{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hoy-ahora>div,.hoy-zona{display:grid;gap:3px;align-content:start;border:1px solid var(--line);border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface)}
+.hoy-k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.hoy-ahora strong{font-size:15px}
+.hoy-ahora small,.hoy-zona small{color:var(--muted)}
+.hoy-bar{display:block;height:7px;border-radius:999px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.hoy-bar>i{display:block;height:100%;border-radius:999px;background:var(--water)}
+.hoy-zonas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.hoy-zona header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.hoy-zona p{margin:2px 0 0;font-size:13px}
+.hoy-estado{font-size:12.5px;font-weight:600;white-space:nowrap}
+.hoy-zona[data-estado="estres"]{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.hoy-zona[data-estado="estres"] .hoy-estado{color:var(--red)}
+.hoy-zona[data-estado="regar_pronto"] .hoy-estado{color:var(--water)}
+.hoy-zona[data-estado="bien"] .hoy-estado{color:var(--green)}
+#gemelo-hoy-body h4{margin:2px 0 0;font-size:13.5px}
+.hoy-alertas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hoy-alertas li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-left-width:4px;border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface)}
+.hoy-alertas li div{display:grid;gap:2px}
+.hoy-alertas li div span{font-size:13px;color:var(--muted)}
+.hoy-nivel{font-size:12px;font-weight:700;white-space:nowrap}
+.hoy-alertas li[data-nivel="critica"]{border-left-color:var(--red)}
+.hoy-alertas li[data-nivel="critica"] .hoy-nivel{color:var(--red)}
+.hoy-alertas li[data-nivel="aviso"]{border-left-color:var(--amber)}
+.hoy-alertas li[data-nivel="aviso"] .hoy-nivel{color:var(--amber)}
+.hoy-alertas li[data-nivel="info"]{border-left-color:var(--water)}
+.hoy-alertas li[data-nivel="info"] .hoy-nivel{color:var(--water)}
+.hoy-ok{margin:0;color:var(--green);font-weight:600}
+@media (max-width:560px){.hoy-alertas li{grid-template-columns:1fr}.hoy-alertas li button{justify-self:start}}
+.gemelo-quality{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* Sensores (0.17) */
+.sens{display:grid;gap:12px}
+.sens table{width:100%;border-collapse:collapse;font-size:13px}
+.sens caption{text-align:left;font-weight:600;padding:0 0 6px}
+.sens th,.sens td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+.sens thead th{font-size:12px;color:var(--muted);font-weight:600}
+.sens-acciones{flex-wrap:wrap;gap:8px}
+.sens-msg:empty{display:none}
+.sens-msg{border:1px solid var(--line);border-left:4px solid var(--water);border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface)}
+.sens-msg p{margin:0 0 4px}.sens-msg ul{margin:2px 0 0;padding-left:18px}
+.sens-msg.error{border-left-color:var(--red)}
+.sens-origen{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.sens-origen[data-origen="simulado"]{border-style:dashed;color:var(--amber);border-color:color-mix(in srgb,var(--amber) 60%,var(--line))}
+.sens-aviso{font-weight:600;font-size:12.5px}
+.sens-aviso[data-nivel="critica"]{color:var(--red)}
+.sens-aviso[data-nivel="aviso"]{color:var(--amber)}
+.sens-ok{color:var(--green);font-weight:600;margin:0}
+.sens-error{color:var(--red);margin:0}
+.sens-ajuste{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.sens-ajuste h3{margin:0;font-size:14.5px}
+.sens-ajuste p{margin:0}
+#sens-formato summary{cursor:pointer;font-weight:600;font-size:13px}
+#sens-formato-texto{display:grid;gap:6px;padding-top:6px}
+#sens-formato-texto p{margin:0}
+.sens-formato code,#sens-formato-texto pre{font-size:12px}
+#sens-formato-texto pre{margin:0;padding:8px 10px;border-radius:var(--radius-sm,8px);background:color-mix(in srgb,var(--fg) 6%,transparent);overflow-x:auto;white-space:pre}
+.hoy-sonda{display:block;margin-top:2px}
+.gemelo-chart .band{fill:var(--g-model);opacity:.18;stroke:none}
+.key.band{height:8px;background:var(--g-model);opacity:.3}
+@media (max-width:560px){
+ .sens table{min-width:560px}
+ .sens-acciones button{flex:1 1 100%}
+}
+/* Gemelo en marcha (0.18): nivel de integración, control, salud, órdenes, equipos y registro. */
+.op{display:grid;gap:14px;min-width:0}
+.op>*,#op-cuerpo>*,.op-bloque>*{min-width:0}
+#op-cuerpo{display:grid;gap:14px}
+#gemelo-panel-operacion{min-width:0}
+.op-bloque{display:grid;gap:8px;border:1px solid var(--line);border-radius:var(--radius,12px);padding:12px 14px;background:var(--surface-2,var(--surface))}
+.op-bloque h3{margin:0;font-size:14.5px}
+.op-bloque p{margin:0}
+.op .table-wrap{position:relative}
+.op .visually-hidden{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.op-escalera{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;counter-reset:nivel}
+.op-escalera li{position:relative;display:grid;gap:1px;padding:8px 10px 8px 34px;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--muted);counter-increment:nivel}
+.op-escalera li::before{content:counter(nivel);position:absolute;left:10px;top:9px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--line-strong)}
+.op-escalera li strong{color:var(--fg);font-size:13.5px}
+.op-escalera li small{font-size:11.5px}
+.op-escalera li.actual{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--fg)}
+.op-escalera li.actual::before{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.op-flujos{display:flex;flex-wrap:wrap;gap:6px 16px}
+.op-flujo{display:inline-flex;align-items:baseline;gap:6px;font-weight:600;font-size:13px;color:var(--muted)}
+.op-flujo small{font-weight:400}
+.op-flujo[data-on="true"]{color:var(--green)}
+.op-estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.op-estado>div{display:grid;gap:2px;border:1px solid var(--line);border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface)}
+.op-estado strong{font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.op-estado small{color:var(--muted)}
+.op-estado .op-error{grid-column:1/-1}
+.op-punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:5px;vertical-align:middle}
+.op-punto[data-on="true"]{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent);animation:op-latido 2s ease-in-out infinite}
+@keyframes op-latido{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 6%,transparent)}}
+@media (prefers-reduced-motion:reduce){.op-punto[data-on="true"]{animation:none}}
+.op-botones{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
+.op-botones button{white-space:nowrap}
+.op-modo{display:flex;flex-wrap:wrap;gap:4px 14px;border:0;margin:0;padding:0}
+.op-modo legend{padding:0;margin-bottom:2px}
+.op-modo label{display:inline-flex;align-items:center;gap:6px;margin:4px 0;font-weight:600;font-size:13.5px;color:var(--fg)}
+.op-modo input[type=radio]{width:auto;flex:none;margin:0;padding:0;accent-color:var(--green)}
+.op-modo small{font-weight:400;color:var(--muted)}
+.op-msg:empty{display:none}
+.op-msg{border:1px solid var(--line);border-left:4px solid var(--water);border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface)}
+.op-msg.error{border-left-color:var(--red)}
+.op-error{color:var(--red);font-weight:600}
+.op-retenida{color:var(--amber)}
+.op-tabla{width:100%;border-collapse:collapse;font-size:13px}
+.op-tabla th,.op-tabla td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+.op-tabla thead th{font-size:12px;color:var(--muted);font-weight:600}
+.op-tabla code{font-size:12px;white-space:nowrap}
+.op-tabla tr[data-estado="desviado"] .op-salud-estado,.op-tabla tr[data-estado="retenida"] .op-orden-estado,.op-tabla tr[data-estado="sin_confirmar"] .op-orden-estado,.op-tabla tr[data-estado="caducada"] .op-orden-estado{color:var(--amber);font-weight:600}
+.op-tabla tr[data-estado="sincronizado"] .op-salud-estado,.op-tabla tr[data-estado="ejecutada"] .op-orden-estado{color:var(--green);font-weight:600}
+.op-tabla tr[data-estado="sin_datos"] .op-salud-estado,.op-tabla tr[data-estado="propuesta"] .op-orden-estado{color:var(--water);font-weight:600}
+.op-tabla tr[data-estado="fallida"] .op-orden-estado{color:var(--red);font-weight:600}
+.op-tabla tr[data-estado="en_curso"] .op-orden-estado,.op-tabla tr[data-estado="enviada"] .op-orden-estado{font-weight:600}
+.op-tabla tr[data-estado="anulada"],.op-tabla tr[data-estado="rechazada"]{opacity:.65}
+.op-orden-estado{white-space:nowrap}
+.op-detalle{min-width:220px}
+.op-acciones{white-space:nowrap}
+html body .op-acciones button{padding:5px 10px;margin:0 4px 4px 0}
+.op-separador td{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:12px}
+.op-regar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.op-regar label{display:grid;gap:3px;font-size:13px}
+html body .op-regar input[type="number"]{width:90px}
+.op-clave{border:1px solid color-mix(in srgb,var(--amber) 60%,var(--line));border-left:4px solid var(--amber);border-radius:var(--radius-sm,8px);padding:8px 10px;background:var(--surface);display:grid;gap:6px}
+.op-clave code{font-size:13px;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,var(--fg) 7%,transparent);user-select:all;word-break:break-all}
+#op-api summary{cursor:pointer;font-weight:600;font-size:13px}
+#op-api-texto{display:grid;gap:6px;padding-top:6px}
+#op-api-texto pre{margin:0;padding:8px 10px;border-radius:var(--radius-sm,8px);background:color-mix(in srgb,var(--fg) 6%,transparent);overflow-x:auto;font-size:12px}
+.op-registro-acciones{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.op-registro-acciones label{display:grid;gap:3px;font-size:13px}
+html body .op-registro-acciones select{width:auto}
+.op a.button{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:var(--radius-sm,8px);background:var(--surface-2);color:var(--fg);text-decoration:none;font-weight:500}
+.op a.button:hover{background:var(--surface-3,var(--surface-2))}
+.op-eventos{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:320px;overflow:auto;font-size:13px}
+.op-eventos li{display:grid;grid-template-columns:7.5em 1.4em 1fr;gap:6px;padding:4px 2px;border-bottom:1px solid var(--line)}
+.op-eventos time{color:var(--muted);font-variant-numeric:tabular-nums}
+.op-eventos li[data-nivel="aviso"] .op-ev-nivel{color:var(--amber)}
+.op-eventos li[data-nivel="critica"] .op-ev-nivel{color:var(--red)}
+.hoy-operacion{position:relative}
+.hoy-operacion button{justify-self:start;margin-top:4px;padding:4px 10px}
+@media (max-width:640px){
+ .op-escalera{grid-template-columns:1fr}
+ .op-tabla{min-width:600px}
+ .op-eventos li{grid-template-columns:6.5em 1.2em 1fr}
+}

@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+datos
+resultados
+modelos
+comprobaciones
+test_*.py
+.venv
+
+respaldos
+entregas
+riego_qa_*

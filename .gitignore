@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+datos/
+# Copias zip antiguas y resultados que se regeneran
+entregas/
+resultados/
+riego_qa_*
+*.log

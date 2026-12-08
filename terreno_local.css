@@ -1,0 +1,132 @@
+[data-editor="local"] .geo-conversion,
+[data-editor="local"] .left-panel,
+[data-editor="local"] .farm-workflow,
+[data-editor="local"] .farm-view-tabs,
+[data-editor="local"] .map-section,
+[data-editor="local"] #model-update,
+[data-editor="local"] #fetch-elevations,
+[data-editor="local"] #profile-details,
+[data-editor="local"][data-workspace="map"] .next-step,
+[data-editor="local"][data-workspace="model"] .local-terrain,
+[data-editor="local"] [data-geo-link],
+[data-editor="geografico"] [data-local-link],
+[data-editor="geografico"] .local-terrain,
+[data-editor="geografico"] .local-steps,
+[data-editor="geografico"] #edit-local-heights {
+  display: none;
+}
+[data-editor="local"][data-workspace="map"] main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(236px, 288px);
+}
+[data-editor="local"][data-workspace="map"] .workspace { grid-area: 1 / 1; }
+[data-editor="local"][data-workspace="map"] .right-panel { grid-area: 1 / 2; }
+[data-editor="local"] main > * { min-width: 0; }
+.workspace-link {
+  color: var(--muted);
+  font-size: .88rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.local-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.local-steps button { min-height: 44px; }
+.local-steps [aria-current="step"] {
+  border-color: #9ddb9e;
+  color: #d7ffe0;
+  background: #294d37;
+  box-shadow: inset 0 -3px #98d598;
+}
+.local-terrain {
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #17291f;
+  display: grid;
+  gap: 16px;
+}
+.terrain-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.terrain-head h2, .terrain-head p { margin: 0; }
+.terrain-head h2 { margin-bottom: 5px; }
+.terrain-form {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.terrain-form button { grid-column: 1 / -1; justify-self: start; }
+.terrain-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+#local-area { font-size: 1.4rem; font-weight: 700; }
+#local-grid-summary { color: var(--muted); }
+.terrain-viewport {
+  overflow: auto;
+  max-height: 52vh;
+  border: 1px solid #53675b;
+  border-radius: 8px;
+  background: #14251e;
+}
+#terrain-grid {
+  display: block;
+  width: min(100%, calc(48vh * var(--terrain-ratio, 1)));
+  min-width: var(--terrain-min-width, 0);
+  aspect-ratio: var(--terrain-ratio, 1);
+  margin: 0 auto;
+  user-select: none;
+}
+#terrain-operations, .terrain-action { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; }
+#terrain-operations details { flex-basis: 100%; }
+#terrain-operations summary { cursor: pointer; }
+.terrain-action output { align-self: center; color: var(--muted); }
+.terrain-action label { margin: 0; }
+.terrain-action input { max-width: 168px; }
+.terrain-block[role="button"] { cursor: crosshair; }
+.terrain-block rect { stroke: #17291f; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.terrain-block text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #fff;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #173325;
+  stroke-width: .8px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.terrain-block[aria-pressed="true"] rect { stroke: #fff4ad; stroke-width: 3px; }
+.terrain-block:focus-visible { outline: none; }
+.terrain-block:focus-visible rect { stroke: #fff; stroke-width: 3px; stroke-dasharray: 4 2; }
+#terrain-grid:has(.terrain-block[role="button"]) { touch-action: none; }
+.terrain-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 92px;
+  overflow: auto;
+  font-size: .86rem;
+}
+.terrain-legend li { display: flex; align-items: center; gap: 5px; }
+.terrain-legend span { width: .9rem; height: .9rem; border: 1px solid #87978b; border-radius: 3px; }
+.project-exchange { margin-top: 12px; }
+@media (max-width: 900px) {
+  [data-editor="local"][data-workspace="map"] main { grid-template-columns: minmax(0, 1fr); }
+  [data-editor="local"][data-workspace="map"] .right-panel { display: block; grid-area: 2 / 1; }
+  .terrain-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  [data-editor="local"] .app-head { gap: 10px 14px; }
+  .local-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.geo-conversion { margin-top: 12px; }

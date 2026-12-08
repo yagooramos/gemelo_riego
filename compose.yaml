@@ -1,0 +1,21 @@
+# Despliegue del gemelo de riego en contenedor (entorno de producción). Procedimientos en docs/07_CODIGO_Y_DESPLIEGUE.md.
+#   docker compose up -d --build     arrancar (o actualizar a una nueva versión)
+#   docker compose ps                estado y comprobación de salud
+#   docker compose logs -f riego     registro
+#   docker compose down              parar (los datos se conservan en el volumen riego_datos)
+#   docker compose exec riego python copia_seguridad.py crear      copia de seguridad en caliente
+services:
+  riego:
+    build: .
+    image: gemelo-riego:0.19.0
+    ports:
+      # Solo en la propia máquina. Para equipos de campo de otra máquina, poner delante un proxy con TLS.
+      - "127.0.0.1:8765:8765"
+    environment:
+      # Reloj del gemelo: la hora local de la finca (el balance horario y las órdenes van en hora local).
+      TZ: Europe/Madrid
+    volumes:
+      - riego_datos:/app/datos
+    restart: unless-stopped
+volumes:
+  riego_datos:

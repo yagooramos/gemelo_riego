@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis fincas · Gemelo de riego</title>
+<link rel="stylesheet" href="/finca.css?v=__VERSION__">
+<link rel="stylesheet" href="/finca_moderno.css?v=__VERSION__">
+<link rel="stylesheet" href="/galeria_fincas.css?v=__VERSION__">
+<link rel="stylesheet" href="/inicio.css?v=__VERSION__">
+<script>(()=>{try{const t=localStorage.getItem('riego.tema');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro')}catch{document.documentElement.dataset.theme='oscuro'}})()</script>
+<script src="/vendor/three-bundle-r182.js" defer></script>
+<script src="/configuracion_riego.js?v=__VERSION__" defer></script>
+<script src="/visor_entorno.js?v=__VERSION__" defer></script>
+<script src="/miniaturas_3d.js?v=__VERSION__" defer></script>
+<script src="/galeria_fincas.js?v=__VERSION__" defer></script>
+<script src="/inicio.js?v=__VERSION__" defer></script>
+<script src="/ayuda.js?v=__VERSION__" defer></script>
+</head>
+<body>
+<header class="app-head">
+ <a class="brand" href="/"><span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 10.8A6 6 0 0 1 6 13.8C6 10.6 8.5 7.2 12 3Z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span><span>Riego<span class="brand-sub">Gemelo digital</span></span></a>
+ <div class="head-actions">
+  <button id="open-glossary" type="button" class="icon-button" aria-label="Ayuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/></svg></button>
+  <button id="theme-toggle" type="button" class="icon-button" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button>
+ </div>
+</header>
+<main class="farm-dashboard">
+ <section class="hero">
+  <div class="hero-text">
+   <p class="section-label">Gemelo digital de riego</p>
+   <h1>Diseña el riego de tu finca y comprueba que el agua llega.</h1>
+   <p class="lead">Crea tu finca en tres pasos y la verás en 3D con su depósito, su bomba y sus zonas de riego. Comprueba si el agua llega con presión suficiente a cada zona y, con el clima real, cuánto y cuándo regar.</p>
+   <div class="hero-actions"><a class="dashboard-button primary" href="/finca?nueva=1">Crear finca</a><a id="continue-last" class="dashboard-button" href="/finca" hidden>Continuar donde lo dejé</a></div>
+  </div>
+  <ol class="hero-steps" aria-label="Cómo funciona">
+   <li><span>1</span><div><strong>Inicio</strong><small>Crea la finca o parte de un ejemplo</small></div></li>
+   <li><span>2</span><div><strong>Alturas</strong><small>Bancales y pendientes del terreno</small></div></li>
+   <li><span>3</span><div><strong>Diseño</strong><small>Depósito, bomba, zonas y tuberías</small></div></li>
+   <li><span>4</span><div><strong>Calcular</strong><small>Presión en cada zona, bomba y coste</small></div></li>
+   <li><span>5</span><div><strong>Gemelo</strong><small>Cuánto y cuándo regar con el clima real</small></div></li>
+  </ol>
+ </section>
+ <div id="farm-gallery-home" class="home-gallery"></div>
+</main>
+<footer>Estudio orientativo: comprueba los datos de tus equipos antes de comprar o instalar. Versión __VERSION__ · Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="/geografica">Fincas sobre el mapa</a> (versión experimental sobre mapa real).</footer>
+</body>
+</html>
