@@ -1,0 +1,40 @@
+name: Error
+description: Algo no funciona como debería
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Si es un fallo de seguridad, no lo cuentes aquí: usa la pestaña Security."
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué ocurre y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abro…
+        2. Pulso…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del gemelo
+      description: Aparece al pie de la portada.
+      placeholder: "0.19.0"
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema operativo y navegador
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro
+      description: Las últimas líneas de `datos/servidor.log`. Borra antes claves y ubicaciones que no quieras publicar.
+      render: text

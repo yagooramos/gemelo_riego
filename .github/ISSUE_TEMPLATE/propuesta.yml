@@ -1,0 +1,21 @@
+name: Propuesta
+description: Una mejora o una función nueva
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué necesitas resolver
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propones
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes
+      description: Si afecta a un modelo o a unos datos, indica la referencia y su licencia.
