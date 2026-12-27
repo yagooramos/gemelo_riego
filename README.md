@@ -2,6 +2,8 @@
 
 **Versión 0.19.0.** Proyecto de Yago Ramos para la asignatura Gemelos Digitales (UIE). La memoria del proyecto está en [docs/](docs/00_INDICE.md).
 
+> **In English:** a digital twin for farm irrigation. Design the network in 3D, check pressure with EPANET 2.2, schedule irrigation with the FAO-56 water balance and Open-Meteo weather, and correct the soil state with your sensor readings. It runs locally (Python 3.12, no JavaScript framework). It has been tested against a simulated farm, not yet with real field equipment. The interface and docs are in Spanish; issues and pull requests in English are welcome.
+
 Con esta aplicación diseñas el riego de una finca en 3D y compruebas con **EPANET 2.2** que la presión llega a cada zona. Después, con el **balance hídrico FAO-56** y el **clima real** de Open-Meteo, calculas cuánto y cuándo regar cada cultivo. Si subes las lecturas de tus sensores, el gemelo corrige con ellas el estado del suelo, ajusta su modelo y avisa de averías.
 
 **El gemelo se puede poner en marcha.** Así se ejecuta solo y se conecta con la finca en los dos sentidos:
@@ -17,6 +19,14 @@ Todavía no se ha probado con equipos reales: el bucle completo se comprueba con
 1. Haz doble clic en **`Iniciar_Gemelo.cmd`**. La primera vez prepara Python y las dependencias; tarda unos minutos.
 2. Se abre el navegador en `http://127.0.0.1:8765/`.
 3. Deja abierta la ventana negra «Gemelo de riego - no cierres esta ventana mientras lo uses». Para terminar, ciérrala.
+
+En Linux o macOS, con Python 3.12:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python arranque.py
+```
 
 Si ya había un gemelo abierto, el iniciador lo detecta:
 
@@ -148,3 +158,13 @@ docker compose exec riego python copia_seguridad.py crear
 ```
 
 Parada, restauración y actualización: [docs/07_CODIGO_Y_DESPLIEGUE.md](docs/07_CODIGO_Y_DESPLIEGUE.md).
+
+## Contribuir
+
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Para avisar de una vulnerabilidad, sigue [SECURITY.md](SECURITY.md).
+
+## Licencia
+
+El código es de Yago Ramos Sánchez y se publica con la [licencia MIT](LICENSE).
+
+Los datos y las bibliotecas de terceros conservan la suya: los conjuntos de datos de campo y el clima de Open-Meteo son CC BY 4.0, y Three.js es MIT. Fuentes, citas y condiciones: [DOCUMENTACION_TECNICA.md](DOCUMENTACION_TECNICA.md), §6.
